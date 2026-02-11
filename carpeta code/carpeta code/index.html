@@ -1,0 +1,143 @@
+<<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeonStore | Catálogo Completo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .glass { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(12px); }
+        .product-card { transition: all 0.3s ease; }
+        .product-card:hover { transform: translateY(-10px); border-color: #a855f7; box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.4); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #a855f7; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-[#0f172a] text-white">
+
+    <nav class="sticky top-0 z-50 glass border-b border-slate-800 p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-black tracking-tighter bg-gradient-to-r from-cyan-400 to-purple-600 bg-clip-text text-transparent">
+                NEON<span class="text-white">STORE</span>
+            </h1>
+            
+            <div class="hidden md:flex flex-1 mx-10">
+                <div class="relative w-full">
+                    <input type="text" placeholder="Buscar productos, marcas y más..." class="w-full bg-slate-800/50 border border-slate-700 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all">
+                    <i class="fa-solid fa-magnifying-glass absolute right-4 top-3 text-slate-500"></i>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-5">
+                <div class="hidden sm:block text-right">
+                    <p class="text-xs text-slate-400">Hola, invitado</p>
+                    <p class="text-sm font-bold">Inicia Sesión</p>
+                </div>
+                <button class="relative bg-slate-800 p-3 rounded-full hover:bg-slate-700 transition-colors">
+                    <i class="fa-solid fa-cart-shopping text-purple-400"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-gradient-to-r from-pink-500 to-purple-600 text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center border-2 border-[#0f172a]">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="container mx-auto px-6 py-12">
+        <div class="w-full h-[400px] rounded-3xl overflow-hidden relative group">
+            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200&q=80" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Ofertas">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent flex flex-col justify-center p-12">
+                <span class="bg-purple-600 w-fit px-4 py-1 rounded-full text-xs font-bold mb-4 uppercase tracking-widest">Temporada 2026</span>
+                <h2 class="text-5xl font-black mb-4">CYBER <span class="text-cyan-400">SALE</span></h2>
+                <p class="text-slate-300 max-w-md mb-6">Aprovecha hasta un 40% de descuento en tecnología seleccionada y accesorios premium.</p>
+                <button class="bg-white text-black font-bold py-3 px-8 rounded-xl w-fit hover:bg-cyan-400 transition-colors">Ver Colección</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6">
+        
+        <section class="mb-20">
+            <div class="flex items-center gap-4 mb-8">
+                <h3 class="text-2xl font-bold italic underline decoration-purple-500 decoration-4">RECOMENDADOS PARA TI</h3>
+            </div>
+            <div id="grid-productos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                </div>
+        </section>
+
+        <div class="bg-gradient-to-r from-purple-900 to-indigo-900 rounded-3xl p-8 mb-20 flex flex-col md:flex-row items-center justify-between border border-purple-500/30">
+            <div>
+                <h4 class="text-3xl font-bold">¿Eres gamer profesional?</h4>
+                <p class="text-purple-200">Próximamente: Nueva línea de periféricos mecánicos.</p>
+            </div>
+            <button class="mt-6 md:mt-0 border-2 border-white px-6 py-2 rounded-full font-bold hover:bg-white hover:text-purple-900 transition-all">Suscribirse</button>
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-950 border-t border-slate-800 py-12">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <h4 class="text-xl font-bold mb-2 text-purple-500">Métodos de Pago Seguros</h4>
+                <p class="text-slate-500 text-sm">Tus datos están protegidos con cifrado SSL de 256 bits.</p>
+            </div>
+            <div class="flex gap-6 text-3xl text-slate-600">
+                <i class="fa-brands fa-cc-visa hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-cc-mastercard hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-cc-paypal hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-bitcoin hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-apple-pay hover:text-white transition-colors"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Array de productos para no repetir código manualmente
+        const productos = [
+            { id: 1, nombre: "Audífonos Ultra G7", precio: 199, img: "https://images.unsplash.com/photo-1546435770-a3e426ca473b?w=400&q=80", tag: "Hot" },
+            { id: 2, nombre: "Smartwatch V3", precio: 120, img: "https://images.unsplash.com/photo-1544006659-f0b21f04cb1d?w=400&q=80", tag: "Nuevo" },
+            { id: 3, nombre: "Teclado Mecánico RGB", precio: 85, img: "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=400&q=80", tag: "Popular" },
+            { id: 4, nombre: "Mouse Gamer 16k DPI", precio: 45, img: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&q=80", tag: "Oferta" },
+            { id: 5, nombre: "Lámpara de Escritorio Pro", precio: 30, img: "https://images.unsplash.com/photo-1534073828943-f801091bb18c?w=400&q=80", tag: "Eco" },
+            { id: 6, nombre: "Webcam 4K Streaming", precio: 110, img: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&q=80", tag: "Hot" },
+            { id: 7, nombre: "Silla Ergonómica X", precio: 350, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80", tag: "Pro" },
+            { id: 8, nombre: "Monitor Curvo 144Hz", precio: 280, img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&q=80", tag: "Gaming" }
+        ];
+
+        const grid = document.getElementById('grid-productos');
+        let totalCarrito = 0;
+
+        // Cargar productos dinámicamente
+        productos.forEach(p => {
+            grid.innerHTML += `
+                <div class="product-card bg-slate-800/40 border border-slate-800 rounded-2xl overflow-hidden">
+                    <div class="relative h-60">
+                        <span class="absolute top-3 left-3 bg-purple-600 text-[10px] font-bold px-2 py-1 rounded uppercase z-10">${p.tag}</span>
+                        <img src="${p.img}" class="w-full h-full object-cover opacity-80" alt="${p.nombre}">
+                    </div>
+                    <div class="p-5">
+                        <h4 class="text-lg font-bold mb-1">${p.nombre}</h4>
+                        <p class="text-slate-400 text-xs mb-4">Garantía oficial de 12 meses.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-black text-cyan-400">$${p.precio}</span>
+                            <button onclick="addToCart('${p.nombre}')" class="bg-white text-black p-2 rounded-lg hover:bg-purple-500 hover:text-white transition-all shadow-lg shadow-white/5">
+                                <i class="fa-solid fa-cart-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        function addToCart(nombre) {
+            totalCarrito++;
+            document.getElementById('cart-count').innerText = totalCarrito;
+            // Pequeña notificación visual
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-5 right-5 bg-green-500 text-white px-6 py-3 rounded-xl font-bold shadow-2xl z-50 animate-bounce";
+            toast.innerText = `✅ ¡${nombre} añadido!`;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+    </script>
+</body>
+</html>
